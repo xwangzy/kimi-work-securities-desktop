@@ -30,9 +30,8 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
-  "dependencies": {},
   "build": {
     "appId": "com.chinasoftinc.kimiwork.securities",
     "productName": "Kimi Work 证券版",
@@ -91,5 +90,9 @@
       "uninstallDisplayName": "Kimi Work 证券版 ${version}",
       "deleteAppDataOnUninstall": false
     }
+  },
+  "overrides": {
+    "echarts": "^6.1.0",
+    "uuid": "^11.1.1"
   }
 }
