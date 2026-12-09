@@ -1,0 +1,95 @@
+{
+  "name": "kimi-work-securities",
+  "productName": "Kimi Work 证券版",
+  "version": "1.1.0",
+  "description": "Kimi Work 证券版 桌面客户端",
+  "author": "中国软件国际",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p .",
+    "dist:mac": "vite build && electron-builder --mac dmg --arm64 --x64",
+    "dist:win": "vite build && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "docx-preview": "^0.4.1",
+    "dompurify": "^3.5.1",
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0",
+    "marked": "^18.4.1",
+    "pptx-preview": "^1.0.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "xlsx": "^0.18.5"
+  },
+  "dependencies": {},
+  "build": {
+    "appId": "com.chinasoftinc.kimiwork.securities",
+    "productName": "Kimi Work 证券版",
+    "copyright": "© 2026 中国软件国际",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/release.json",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Kimi Work 证券版 ${version}",
+      "artifactName": "KimiWork-Securities-${version}-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "KimiWork-Securities-${version}-win-${arch}.${ext}",
+      "legalTrademarks": "Kimi 为北京月之暗面科技有限公司商标"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Kimi Work 证券版",
+      "uninstallDisplayName": "Kimi Work 证券版 ${version}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
