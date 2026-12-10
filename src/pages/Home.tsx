@@ -9,7 +9,8 @@ import { TitleBar, useApp } from "../App";
 import { api, ApiError, type FileMeta, type Me, type Scenario, type Task, type TaskOptions } from "../api";
 import { HomeWordmark } from "../components/Brand";
 import { ApprovalMenu, Composer, ModelMenu, OutboundConfirm } from "../components/Composer";
-import { I, ScenarioIcon } from "../components/Icons";
+import { FileIcon, I, ScenarioIcon } from "../components/Icons";
+import { tint } from "../components/Tint";
 import { ErrorText, fmtMoney, fmtTime, STATUS_TEXT } from "../components/ui";
 import { PluginLogo } from "../components/PluginLogo";
 import { usePlugins } from "../plugins";
@@ -185,13 +186,14 @@ export function Home({ scenarioId, prefill, chat }: { scenarioId?: string; prefi
                     <button
                       key={s.id}
                       className={`scene-card${picked === s.id ? " on" : ""}`}
+                      style={tint(s.group)}
                       onClick={() => {
                         pick(s.id);
                         if (!s.fields.some((f) => f.required) && !s.needs_files && s.examples[0]) setText(s.examples[0]);
                       }}
                     >
                       <span className="sc-head">
-                        <span className="sc-icon">
+                        <span className="sc-icon tint-tile">
                           <ScenarioIcon name={s.icon} size={17} />
                         </span>
                         <b>{s.name}</b>
@@ -199,7 +201,16 @@ export function Home({ scenarioId, prefill, chat }: { scenarioId?: string; prefi
                       </span>
                       <span className="sc-desc">{s.short}</span>
                       <span className="sc-get">
-                        得到：{s.deliverables.map((d) => EXT_TEXT[d] ?? d).join(" + ")} · 约 {s.minutes[0]}–{s.minutes[1]} 分钟
+                        {s.deliverables.map((d) => (
+                          <span key={d} className="sc-out">
+                            {["docx", "xlsx", "pptx", "pdf"].includes(d) ? <FileIcon name={`x.${d}`} size={11} /> : d === "html" ? <I.chart size={12} /> : <I.chat size={12} />}
+                            {EXT_TEXT[d] ?? d}
+                          </span>
+                        ))}
+                        <span className="sc-time">
+                          <I.clock size={11} />约 {s.minutes[0]}–{s.minutes[1]} 分钟
+                        </span>
+                        <I.chevronRight size={14} className="sc-go" />
                       </span>
                     </button>
                   ))}

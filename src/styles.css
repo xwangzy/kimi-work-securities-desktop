@@ -676,3 +676,41 @@ button.card:hover { border-color: var(--border-default); box-shadow: var(--shado
 .narrow .af-todo { display: inline; }
 .narrow .toolbar .search-box { width: 100%; }
 .narrow .toolbar .spacer { display: none; }
+
+/* ── Work 首页技能卡片：分组强调色、交付格式胶囊、悬停 ── */
+.scene-card { gap: 6px; padding: 13px 14px 12px; border-radius: var(--r-lg); transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s, background 0.15s; }
+.scene-card:hover { background: var(--bg-surface); border-color: color-mix(in srgb, var(--tint, hsl(220 18% 48%)) 32%, var(--border-default)); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.scene-card .sc-icon.tint-tile { width: 28px; height: 28px; border-radius: 8px; }
+.scene-card .sc-desc { margin-top: 2px; }
+.scene-card .sc-get { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.scene-card .sc-out { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 5px; border-radius: var(--r-full); background: var(--bg-muted); color: var(--text-label); font-size: var(--fs-xs); }
+.scene-card .sc-out svg { color: var(--text-secondary); }
+.scene-card .sc-time { display: inline-flex; align-items: center; gap: 3px; color: var(--text-secondary); font-size: var(--fs-xs); }
+.scene-card .sc-go { margin-left: auto; color: var(--text-secondary); opacity: 0; transform: translateX(-3px); transition: opacity 0.15s, transform 0.15s; }
+.scene-card:hover .sc-go, .scene-card.on .sc-go { opacity: 1; transform: none; }
+.scene-card.more { border-radius: var(--r-lg); }
+.scene-card.more:hover { transform: none; box-shadow: none; }
+
+/* ── 示例问题胶囊（Work / Chat 共用）── */
+.ex-row { gap: 8px; margin-top: 16px; }
+.ex-chip { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-color: transparent; background: var(--bg-muted); color: var(--text-label); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.ex-chip:hover { background: var(--bg-surface); border-color: var(--border-default); color: var(--text-primary); }
+
+/* ── 对话：输入框上方渐隐、表格与引用排版 ── */
+.task-foot { position: relative; }
+.task-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -32px; height: 32px; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-main) 0%, transparent), var(--bg-main)); pointer-events: none; }
+.thread-inner { padding-bottom: 40px; }
+.msg-user .bubble { border-radius: 18px 18px 6px 18px; padding: 10px 16px; }
+.msg-ai .md table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--border-subtle); border-radius: var(--r-md); overflow: hidden; display: table; width: 100%; font-size: var(--fs-body); line-height: 1.6; }
+.msg-ai .md th, .msg-ai .md td { border: 0; border-bottom: 1px solid var(--border-subtle); padding: 9px 14px; vertical-align: top; }
+.msg-ai .md tr:last-child td { border-bottom: 0; }
+.msg-ai .md th { background: var(--bg-subtle); font-size: var(--fs-caption); color: var(--text-label); }
+.msg-ai .md th:first-child, .msg-ai .md td:first-child { white-space: nowrap; width: 1%; font-weight: 500; color: var(--text-strong); }
+.msg-ai .md tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+.msg-ai .md-table-wrap { overflow-x: auto; }
+.msg-ai .md blockquote { border-left-color: var(--accent); background: var(--bg-subtle); border-radius: 0 var(--r-sm) var(--r-sm) 0; padding: 8px 14px; color: var(--text-label); }
+.msg-ai .md h2, .msg-ai .md h3 { letter-spacing: -0.1px; }
+.msg-ai .md strong { font-weight: 600; color: var(--text-strong); }
+.msg-actions { opacity: 0.75; transition: opacity 0.15s; }
+.msg-ai:hover .msg-actions { opacity: 1; }
+.scene-card .sc-icon.tint-tile { background: color-mix(in srgb, var(--tint, hsl(220 18% 48%)) 14%, var(--bg-surface)); color: color-mix(in srgb, var(--tint, hsl(220 18% 48%)) 78%, var(--text-strong)); }
