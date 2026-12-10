@@ -103,6 +103,14 @@ export function fmtTime(iso: string | null | undefined, withDate = true) {
   if (d.toDateString() === y.toDateString()) return `昨天 ${hm}`;
   return `${d.getMonth() + 1}月${d.getDate()}日 ${hm}`;
 }
+/** 列表按日期分组的标题：今天 / 昨天 / 近 7 天 / 更早。 */
+export function dayGroup(iso: string) {
+  const d = new Date(iso);
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const diff = (start.getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000;
+  return diff <= 0 ? "今天" : diff === 1 ? "昨天" : diff < 7 ? "近 7 天" : "更早";
+}
 export const fmtDuration = (s: number) => (s < 60 ? `${Math.max(0, Math.round(s))} 秒` : s < 3600 ? `${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒` : `${Math.floor(s / 3600)} 小时 ${Math.round((s % 3600) / 60)} 分`);
 export const STATUS_TEXT: Record<string, string> = { queued: "准备中", running: "进行中", waiting: "等你确认", done: "已完成", failed: "失败", stopped: "已停止" };
 export const CLASS_TEXT: Record<string, string> = { public: "公开", internal: "内部", sensitive: "敏感" };
