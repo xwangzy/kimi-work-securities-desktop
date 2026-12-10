@@ -8,7 +8,24 @@ import { useState } from "react";
 import { TitleBar, useApp } from "../App";
 import { api } from "../api";
 import { ErrorText, fmtTime, useToast } from "../components/ui";
-import { invalidatePlugins, KIND_TEXT, pluginGlyph, STATE_TAG, STATE_TEXT, usePlugins, type PluginItem } from "../plugins";
+import { I } from "../components/Icons";
+import { PluginLogo } from "../components/PluginLogo";
+import { invalidatePlugins, KIND_TEXT, STATE_TAG, STATE_TEXT, usePlugins, type PluginItem, type PluginState } from "../plugins";
+
+const STATS: [PluginState, string][] = [
+  ["verified", "有成功调用记录"],
+  ["unverified", "已开通，待首次调用"],
+  ["disabled", "管理员关闭，不再挂载"],
+  ["needs_license", "须机构自有许可"],
+];
+/** 卡片内的短状态（完整含义见 title；“已授权”卡片底部同时写明“尚无成功调用记录”）。 */
+const CARD_STATE: Record<PluginState, string> = { verified: "可调用", unverified: "已授权", disabled: "已停用", needs_license: "未授权" };
+const KIND_ICON = { data: I.database, workflow: I.agents, office: I.doc } as const;
+const KIND_SUB: Record<PluginItem["kind"], string> = {
+  data: "行情、财务、资讯与监管数据，按次计费",
+  workflow: "企业版金融工作流与终端",
+  office: "Word、Excel、PPT、PDF 与图像",
+};
 
 export function Plugins() {
   const app = useApp();
@@ -43,23 +60,17 @@ export function Plugins() {
           <h1 className="page-title">插件</h1>
           <p className="page-sub">插件随技能挂载到云端智能体。目录可见不等于已授权，已授权也不等于可调用：这里的“可调用”只依据真实的成功调用记录。</p>
           {data && (
-            <div className="stats">
-              <div className="stat">
-                <small>可调用</small>
-                <b>{n("verified")}</b>
-              </div>
-              <div className="stat">
-                <small>已授权 · 暂无调用记录</small>
-                <b>{n("unverified")}</b>
-              </div>
-              <div className="stat">
-                <small>机构已停用</small>
-                <b>{n("disabled")}</b>
-              </div>
-              <div className="stat">
-                <small>未授权</small>
-                <b>{n("needs_license")}</b>
-              </div>
+            <div className="stats pl-stats">
+              {STATS.map(([st, hint]) => (
+                <div className={`stat st-${st}`} key={st}>
+                  <small>
+                    <i className="sd" />
+                    {STATE_TEXT[st]}
+                  </small>
+                  <b>{n(st)}</b>
+                  <span className="hint">{hint}</span>
+                </div>
+              ))}
             </div>
           )}
           <ErrorText error={err} />
@@ -71,33 +82,56 @@ export function Plugins() {
           {(["data", "workflow", "office"] as const).map((kind) => {
             const list = items.filter((p) => p.kind === kind);
             if (!list.length) return null;
+            const K = KIND_ICON[kind];
             return (
               <section key={kind}>
-                <div className="section-title">{KIND_TEXT[kind]}</div>
-                <div className="sec">
+                <div className="section-title">
+                  <span className="st-ico">
+                    <K size={15} />
+                  </span>
+                  {KIND_TEXT[kind]}
+                  <span className="count">{list.length}</span>
+                  <span className="sub">{KIND_SUB[kind]}</span>
+                </div>
+                <div className="pl-grid">
                   {list.map((p) => (
-                    <div className="line plugin-line" key={p.key}>
-                      <span className={`pl-glyph k-${p.kind}`}>{pluginGlyph(p.name)}</span>
-                      <span className="grow">
-                        <b>
-                          {p.name} <span className={`tag ${STATE_TAG[p.state]}`}>{STATE_TEXT[p.state]}</span>
-                        </b>
-                        <small>{p.desc}</small>
-                        <small>
-                          {p.evidence
-                            ? `${p.kind === "data" ? `成功调用 ${p.evidence.ok_calls} 次` : `交付产物 ${p.evidence.ok_calls} 个`}（${p.evidence.tasks} 个任务），最近 ${fmtTime(p.evidence.last_ok_at)}`
-                            : p.state === "needs_license"
-                              ? p.note ?? "需机构自有许可"
-                              : "尚无成功调用记录"}
-                          {p.price ? ` · ${p.price}` : ""}
-                          {p.used_by.length ? ` · 用于 ${p.used_by.map((u) => u.name).join("、")}` : " · 当前未被技能挂载"}
-                        </small>
-                      </span>
-                      {data?.can_manage && p.state !== "needs_license" && (
-                        <button className="btn btn-sm" disabled={busy === p.key} onClick={() => toggle(p)}>
-                          {p.state === "disabled" ? "启用" : "停用"}
-                        </button>
-                      )}
+                    <div className={`pl-card s-${p.state}`} key={p.key}>
+                      <div className="pl-card-h">
+                        <PluginLogo p={p} size="lg" />
+                        <div className="nm">
+                          <b title={p.name}>{p.name}</b>
+                          <span className="sub">
+                            <span className={`tag ${STATE_TAG[p.state]}`} title={STATE_TEXT[p.state]}>
+                              {CARD_STATE[p.state]}
+                            </span>
+                            <small>{p.price ?? KIND_TEXT[kind]}</small>
+                          </span>
+                        </div>
+                        {data?.can_manage && p.state !== "needs_license" && (
+                          <button className="btn btn-sm" disabled={busy === p.key} onClick={() => toggle(p)}>
+                            {p.state === "disabled" ? "启用" : "停用"}
+                          </button>
+                        )}
+                      </div>
+                      <p className="desc">{p.desc}</p>
+                      <div className="pl-card-f">
+                        <span className="ev">
+                          {p.evidence ? (
+                            <>
+                              <I.check size={12} />
+                              {p.kind === "data" ? `成功调用 ${p.evidence.ok_calls} 次` : `交付产物 ${p.evidence.ok_calls} 个`} · {p.evidence.tasks} 个任务 · 最近 {fmtTime(p.evidence.last_ok_at)}
+                            </>
+                          ) : p.state === "needs_license" ? (
+                            <>
+                              <I.lock size={12} />
+                              {p.note ?? "需机构自有许可"}
+                            </>
+                          ) : (
+                            "尚无成功调用记录"
+                          )}
+                        </span>
+                      </div>
+                      <div className="used">{p.used_by.length ? `用于 ${p.used_by.map((u) => u.name).join("、")}` : "当前未被技能挂载"}</div>
                     </div>
                   ))}
                 </div>

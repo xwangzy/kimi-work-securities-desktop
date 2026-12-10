@@ -5,7 +5,8 @@
 import { useMemo, useState } from "react";
 import { TitleBar, useApp } from "../App";
 import { I, ScenarioIcon } from "../components/Icons";
-import { pluginGlyph, STATE_TAG, STATE_TEXT, usePlugins } from "../plugins";
+import { PluginLogo } from "../components/PluginLogo";
+import { STATE_TAG, STATE_TEXT, usePlugins } from "../plugins";
 import { GROUP_ICON } from "./Home";
 
 const EXT_TEXT: Record<string, string> = { docx: "Word", xlsx: "Excel", pptx: "PPT", pdf: "PDF", md: "对话答复", html: "交互图表" };
@@ -82,7 +83,7 @@ export function Skills() {
                             if (!p) return null;
                             return (
                               <span key={k} className="pl-chip" title={`${p.name} · ${STATE_TEXT[p.state]}`}>
-                                <span className={`pl-glyph sm k-${p.kind}`}>{pluginGlyph(p.name)}</span>
+                                <PluginLogo p={p} size="sm" />
                                 {p.name}
                                 <i className={`st ${STATE_TAG[p.state]}`} />
                               </span>

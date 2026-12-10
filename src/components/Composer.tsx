@@ -9,7 +9,8 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { upload, type Field, type FileMeta, type Opt, type Scenario, type TaskOptions } from "../api";
-import { pluginGlyph, STATE_SHORT, STATE_TAG, STATE_TEXT, type PluginItem } from "../plugins";
+import { PluginLogo } from "./PluginLogo";
+import { STATE_SHORT, STATE_TAG, STATE_TEXT, type PluginItem } from "../plugins";
 import { FileIcon, I, ScenarioIcon } from "./Icons";
 import { CLASS_TEXT, ErrorText, fmtSize, Modal, Popover } from "./ui";
 
@@ -245,7 +246,7 @@ export function Composer(p: ComposerProps) {
                     {p.plugins.items.length ? (
                       p.plugins.items.map((pl) => (
                         <div key={pl.key} className="menu-item two plugin-row" title={pl.evidence ? `最近一次成功调用 ${pl.evidence.last_ok_at.slice(0, 10)}，累计 ${pl.evidence.ok_calls} 次` : STATE_TEXT[pl.state]}>
-                          <span className={`pl-glyph k-${pl.kind}`}>{pluginGlyph(pl.name)}</span>
+                          <PluginLogo p={pl} />
                           <span className="mi-text">
                             {pl.name}
                             <small>{pl.desc}</small>

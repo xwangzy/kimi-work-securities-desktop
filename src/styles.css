@@ -515,3 +515,51 @@ button.card:hover { border-color: var(--border-default); box-shadow: var(--shado
 .banner.warn { background: var(--status-warning-bg, #fff6e5); color: var(--status-warning-text); margin: 0 0 10px; }
 .settings-nav .sn-who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .settings-nav .sn-who .who { flex: 1; }
+
+/* ── 插件 logo（对接方官方图标，打包在本地）── */
+.pl-logo { width: 26px; height: 26px; flex: none; display: inline-block; border-radius: 7px; overflow: hidden; background: #fff; position: relative; }
+.pl-logo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08); pointer-events: none; }
+.pl-logo img, .pl-logo svg { width: 100%; height: 100%; display: block; object-fit: contain; }
+.pl-logo.sm { width: 18px; height: 18px; border-radius: 5px; }
+.pl-logo.lg { width: 40px; height: 40px; border-radius: 10px; }
+.glyph-stack .pl-logo + .pl-logo, .glyph-stack .pl-glyph + .pl-logo, .glyph-stack .pl-logo + .pl-glyph { margin-left: -5px; box-shadow: 0 0 0 1.5px var(--bg-muted); }
+.pl-chip .pl-logo.sm { width: 16px; height: 16px; border-radius: 4px; }
+
+/* ── 插件库：统计 + 分组卡片 ── */
+.pl-stats .stat { display: flex; flex-direction: column; gap: 2px; }
+.pl-stats .stat small { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.pl-stats .stat .sd { width: 7px; height: 7px; border-radius: 50%; background: var(--status-neutral-solid); flex: none; }
+.pl-stats .st-verified .sd { background: var(--status-success-solid); }
+.pl-stats .st-unverified .sd { background: var(--status-warning-solid); }
+.pl-stats .st-needs_license .sd { background: var(--border-strong); }
+.pl-stats .stat b { font-size: 26px; line-height: 1.2; letter-spacing: -0.5px; }
+.pl-stats .stat .hint { color: var(--text-secondary); font-size: var(--fs-xs); }
+.pl-stats .st-verified { background: linear-gradient(180deg, var(--status-success-bg) 0%, var(--bg-surface) 70%); border-color: var(--status-success-border); }
+.section-title .st-ico { width: 24px; height: 24px; border-radius: var(--r-sm); display: inline-grid; place-items: center; background: var(--bg-muted); color: var(--text-strong); }
+.section-title .count { font-size: var(--fs-xs); font-weight: 500; color: var(--text-secondary); background: var(--bg-muted); border-radius: var(--r-full); padding: 0 7px; line-height: 18px; }
+.section-title .sub { font-size: var(--fs-caption); font-weight: 400; color: var(--text-secondary); margin-left: 4px; }
+.pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.pl-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border: 1px solid var(--border-subtle); border-radius: var(--r-lg); background: var(--bg-surface); transition: border-color 0.15s, box-shadow 0.15s; min-width: 0; }
+.pl-card:hover { border-color: var(--border-default); box-shadow: var(--shadow-sm); }
+.pl-card-h { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pl-card-h .nm { flex: 1; min-width: 0; }
+.pl-card-h .nm b { display: block; font-weight: 600; font-size: var(--fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-card-h .nm .sub { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0; }
+.pl-card-h .nm .sub small { color: var(--text-secondary); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-card-h .nm .tag { flex: none; height: 18px; line-height: 18px; padding: 0 6px; }
+.pl-card-h .btn-sm { height: 24px; padding: 0 9px; flex: none; align-self: flex-start; }
+.pl-card .desc { margin: 0; color: var(--text-label); font-size: var(--fs-caption); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.2em; }
+.pl-card-f { display: flex; align-items: center; gap: 8px; padding-top: 9px; border-top: 1px dashed var(--border-subtle); margin-top: auto; }
+.pl-card-f .ev { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.pl-card.s-verified .pl-card-f .ev svg { color: var(--status-success-solid); flex: none; }
+.pl-card .used { font-size: var(--fs-xs); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -4px; }
+.pl-card.s-needs_license .pl-logo, .pl-card.s-disabled .pl-logo { filter: grayscale(1); opacity: 0.55; }
+.pl-card.s-needs_license, .pl-card.s-disabled { background: var(--bg-subtle); }
+
+/* ── 任务中心 ── */
+.tc-task { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.tc-ico { width: 26px; height: 26px; flex: none; border-radius: var(--r-sm); background: var(--bg-muted); color: var(--text-strong); display: inline-grid; place-items: center; margin-top: 1px; }
+.tc-t { min-width: 0; }
+.tc-t .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+.nowrap { white-space: nowrap; }
+.file-icon { display: block; border-radius: 0; filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.08)); }

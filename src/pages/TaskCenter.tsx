@@ -85,10 +85,12 @@ export function TaskCenter() {
                     return (
                       <tr key={t.id} className="click" onClick={() => app.go({ p: "task", id: t.id })}>
                         <td>
-                          <div className="row" style={{ alignItems: "flex-start" }}>
-                            <ScenarioIcon name={sc?.icon ?? "sparkle"} size={16} />
-                            <span>
-                              <span style={{ display: "block" }}>{t.title}</span>
+                          <div className="tc-task">
+                            <span className="tc-ico">
+                              <ScenarioIcon name={sc?.icon ?? "sparkle"} size={15} />
+                            </span>
+                            <span className="tc-t">
+                              <span className="tt" title={t.title}>{t.title}</span>
                               <span className="muted xs">{t.scenario_name}</span>
                             </span>
                           </div>
@@ -99,7 +101,15 @@ export function TaskCenter() {
                             <span className={`dot dot-${t.status === "queued" ? "running" : t.status}`} /> {STATUS_TEXT[t.status]}
                           </span>
                         </td>
-                        <td className="small">{t.artifacts.length ? `${t.artifacts.length} 个（${t.artifacts.filter((a) => a.review).length} 已复核）` : "—"}</td>
+                        <td className="small nowrap">
+                          {t.artifacts.length ? (
+                            <>
+                              {t.artifacts.length} 个<span className="muted"> · {t.artifacts.filter((a) => a.review).length} 已复核</span>
+                            </>
+                          ) : (
+                            <span className="muted">—</span>
+                          )}
+                        </td>
                         <td className="num small">{fmtMoney(t.usage.cost)}</td>
                         <td className="small muted" style={{ whiteSpace: "nowrap" }}>
                           {fmtTime(t.created_at)}

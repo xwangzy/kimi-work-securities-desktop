@@ -63,7 +63,7 @@ export function invalidatePlugins() {
   for (const l of listeners) l();
 }
 
-/** 插件图标：按类别着色的字母标（官方插件图标为远程图片，客户端 CSP 不加载外部图片）。 */
+/** 回退图标：按类别着色的字母标（仅用于未打包官方 logo 的插件，见 components/PluginLogo）。 */
 export function pluginGlyph(name: string) {
   const ascii = /^[A-Za-z]/.test(name) ? name.replace(/[^A-Za-z]/g, "").slice(0, 2) : "";
   return ascii ? ascii.charAt(0).toUpperCase() + (ascii.charAt(1) ?? "").toLowerCase() : [...name][0] ?? "?";

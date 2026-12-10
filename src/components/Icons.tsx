@@ -103,9 +103,15 @@ export function FileIcon({ name, size = 32 }: { name: string; size?: number }) {
     svg: ["SVG", "var(--file-img)"],
   };
   const [label, color] = map[ext] ?? [ext.slice(0, 3).toUpperCase() || "FILE", "var(--file-other)"];
+  // 文档轮廓 + 折角（与插件目录里 Word / Excel / PDF 官方图标同一造型语言），类型色填充、白字标签。
+  const fs = label.length > 2 ? 10.5 : label.length > 1 ? 13 : 17;
   return (
-    <span className="file-icon" style={{ width: size, height: size * 1.2, background: color, fontSize: label.length > 2 ? size * 0.28 : size * 0.42 }} aria-hidden="true">
-      {label}
-    </span>
+    <svg className="file-icon" width={size} height={size * 1.2} viewBox="0 0 40 48" aria-hidden="true">
+      <path d="M5 0h21l14 14v29a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill={color} />
+      <path d="M26 0l14 14h-9a5 5 0 0 1-5-5Z" fill="#fff" fillOpacity={0.38} />
+      <text x="20" y={label.length > 2 ? 36 : 37} textAnchor="middle" fontSize={fs} fontWeight={700} fill="#fff" letterSpacing={-0.3} fontFamily="var(--font-sans)">
+        {label}
+      </text>
+    </svg>
   );
 }

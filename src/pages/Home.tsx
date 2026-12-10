@@ -11,7 +11,8 @@ import { HomeWordmark } from "../components/Brand";
 import { ApprovalMenu, Composer, ModelMenu, OutboundConfirm } from "../components/Composer";
 import { I, ScenarioIcon } from "../components/Icons";
 import { ErrorText, fmtMoney, fmtTime, STATUS_TEXT } from "../components/ui";
-import { pluginGlyph, usePlugins } from "../plugins";
+import { PluginLogo } from "../components/PluginLogo";
+import { usePlugins } from "../plugins";
 
 /** Work 首页分类（不含通用办公）。 */
 const RECOMMENDED = ["earnings-review", "fin-model", "industry", "macro", "dd", "compliance-review"];
@@ -146,9 +147,7 @@ export function Home({ scenarioId, prefill, chat }: { scenarioId?: string; prefi
                 <button className="tray-btn" onClick={() => app.go({ p: "plugins" })} title="插件与授权">
                   <span className="glyph-stack" aria-hidden="true">
                     {(picked ? skillPlugins : callable).slice(0, 3).map((p) => (
-                      <span key={p.key} className={`pl-glyph sm k-${p.kind}`}>
-                        {pluginGlyph(p.name)}
-                      </span>
+                      <PluginLogo key={p.key} p={p} size="sm" />
                     ))}
                   </span>
                   插件{picked && scenario ? ` · ${skillPlugins.length ? `${skillPlugins.filter((p) => p.state === "verified").length}/${skillPlugins.length} 可调用` : "未挂载"}` : callable.length ? ` · ${callable.length} 个可调用` : ""}
